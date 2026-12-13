@@ -1,0 +1,305 @@
+
+.upcoming-section {
+  width: 100%;
+  padding: 55px 8% 65px;
+  background: #ffffff;
+}
+
+.upcoming-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Heading */
+
+.upcoming-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+
+.heading-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.heading-line {
+  width: 65px;
+  height: 4px;
+  background: #ff4b1f;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+.upcoming-heading h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: #171717;
+}
+
+.view-all-btn {
+  border: none;
+  background: transparent;
+  color: #ff4b1f;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Event Grid */
+
+.upcoming-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* Event Card */
+
+.upcoming-card {
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e8e8e8;
+  border-radius: 19px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.14);
+  transition: transform 0.3s ease;
+}
+
+.upcoming-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Image */
+
+.event-image {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.event-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.favorite-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #222222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Event Information */
+
+.event-info {
+  min-height: 76px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.event-date {
+  min-width: 44px;
+  height: 50px;
+  border-radius: 8px;
+  background: #fde8e2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ff4b1f;
+}
+
+.event-date span {
+  font-size: 13px;
+}
+
+.event-date strong {
+  font-size: 16px;
+  font-weight: 500;
+  color: #171717;
+}
+
+.event-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.event-details h3 {
+  margin: 0 0 5px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #171717;
+}
+
+.event-details p {
+  margin: 0;
+  font-size: 12px;
+  color: #666666;
+}
+
+.event-dot {
+  margin: 0 10px;
+  color: #555555;
+  font-size: 9px;
+}
+
+.details-btn {
+  flex-shrink: 0;
+  padding: 10px 17px;
+  border: none;
+  border-radius: 25px;
+  background: #ff4b1f;
+  color: #ffffff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.details-btn:hover {
+  background: #df3e17;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .upcoming-section {
+    padding: 45px 5%;
+  }
+
+  .upcoming-grid {
+    gap: 18px;
+  }
+
+  .event-info {
+    gap: 10px;
+  }
+
+  .details-btn {
+    padding: 9px 12px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .upcoming-section {
+    padding: 40px 5% 45px;
+  }
+
+  .upcoming-heading {
+    margin-bottom: 20px;
+  }
+
+  .upcoming-heading h2 {
+    font-size: 19px;
+  }
+
+  .heading-left {
+    gap: 10px;
+  }
+
+  .heading-line {
+    width: 35px;
+    height: 3px;
+  }
+
+  .view-all-btn {
+    font-size: 11px;
+  }
+
+  .upcoming-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .upcoming-card {
+    border-radius: 15px;
+  }
+
+  .event-image {
+    height: 135px;
+  }
+
+  .favorite-btn {
+    top: 9px;
+    right: 9px;
+    width: 29px;
+    height: 29px;
+  }
+
+  .event-info {
+    min-height: 62px;
+    padding: 7px 9px;
+    gap: 8px;
+  }
+
+  .event-date {
+    min-width: 35px;
+    height: 40px;
+    border-radius: 6px;
+  }
+
+  .event-date span {
+    font-size: 10px;
+  }
+
+  .event-date strong {
+    font-size: 13px;
+  }
+
+  .event-details h3 {
+    font-size: 11px;
+    margin-bottom: 3px;
+  }
+
+  .event-details p {
+    font-size: 9px;
+  }
+
+  .event-dot {
+    margin: 0 4px;
+  }
+
+  .details-btn {
+    font-size: 9px;
+    padding: 7px 10px;
+    border-radius: 20px;
+  }
+}
+
+/* Very small mobile */
+
+@media (max-width: 380px) {
+  .event-image {
+    height: 125px;
+  }
+
+  .event-info {
+    gap: 6px;
+    padding: 7px;
+  }
+
+  .event-details h3 {
+    font-size: 10px;
+  }
+
+  .details-btn {
+    font-size: 8px;
+    padding: 7px 8px;
+  }
+}
