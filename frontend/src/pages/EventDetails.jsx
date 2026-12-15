@@ -28,7 +28,17 @@ function EventDetails() {
       </div>
 
       <GoodToKnow />
-      <TicketTypes />
+      <TicketTypes
+  event={{
+    name: "Live Music Festival 2026",
+    image: "/images/music-event.jpg",
+    date: "Dec 20, 2026",
+    time: "07:00 PM",
+    location: "Marine Drive, Kochi",
+    category: "Music",
+    type: "Festival"
+  }}
+/>
       <RelatedEvents />
       <Footer />
     </div>

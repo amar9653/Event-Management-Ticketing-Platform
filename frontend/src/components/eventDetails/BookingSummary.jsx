@@ -30,10 +30,10 @@ function BookingSummary() {
       </div>
 
       {/* Book Tickets Button */}
-      <Link to="/login" className="book-now-btn">
-        <span>Book Tickets</span>
-        <ArrowRight size={20} />
-      </Link>
+      <Link to="/booking-summary" className="book-now-btn">
+  <span>Book Tickets</span>
+  <ArrowRight size={20} />
+</Link>
 
       {/* Divider */}
       <div className="booking-divider"></div>

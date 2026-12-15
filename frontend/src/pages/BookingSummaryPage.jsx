@@ -1,0 +1,230 @@
+
+import { useLocation, useNavigate } from "react-router-dom";
+
+import {
+  ArrowRight,
+  ArrowLeft,
+  Clock,
+  MapPin,
+  ShieldCheck,
+  Ticket,
+} from "lucide-react";
+
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+
+import "../styles/BookingSummaryPage.css";
+
+function BookingSummaryPage() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const event = location.state?.event || {
+    name: "Live Music Festival 2026",
+    image: "/images/music-event.jpg",
+    date: "Dec 20, 2026",
+    time: "07:00 PM",
+    location: "Marine Drive, Kochi",
+    category: "Music",
+    type: "Festival",
+  };
+
+  const tickets = location.state?.tickets || [
+    {
+      id: "general",
+      name: "General Pass",
+      price: 499,
+      quantity: 1,
+    },
+  ];
+
+  const ticketTotal = tickets.reduce(
+    (total, ticket) =>
+      total + ticket.price * ticket.quantity,
+    0
+  );
+
+  const convenienceFee = 49;
+
+  const gst = Math.floor(
+    (ticketTotal + convenienceFee) * 0.18
+  );
+
+  const totalAmount = ticketTotal + convenienceFee + gst;
+
+  const eventDate = new Date(event.date);
+
+  const month = Number.isNaN(eventDate.getTime())
+    ? ""
+    : eventDate
+        .toLocaleString("en-US", { month: "short" })
+        .toUpperCase();
+
+  const day = Number.isNaN(eventDate.getTime())
+    ? ""
+    : eventDate.getDate();
+
+  const handlePayment = () => {
+    navigate("/login");
+  };
+
+  return (
+    <div className="booking-summary-page">
+
+      {/* Header and Navbar */}
+      <section className="booking-banner">
+
+        <Navbar />
+
+        <div className="booking-banner-content">
+
+          <button
+            className="back-events-btn"
+            type="button"
+            onClick={() => navigate("/events")}
+          >
+            <ArrowLeft size={15} />
+            Back to Events
+          </button>
+
+          <h2>Booking Summary</h2>
+
+        </div>
+      </section>
+
+      {/* Main Booking Content */}
+      <main className="booking-container">
+
+        {/* Event Information */}
+        <section className="booking-event-card">
+
+          <div className="booking-event-image">
+            <img src={event.image} alt={event.name} />
+          </div>
+
+          <div className="booking-event-info">
+
+            <h3>{event.name}</h3>
+
+            <p>
+              <Clock size={14} />
+              {event.date} · {event.time}
+            </p>
+
+            <p>
+              <MapPin size={14} />
+              {event.location}
+            </p>
+
+            <div className="event-tags">
+              <span>{event.category}</span>
+              <span>{event.type}</span>
+            </div>
+
+          </div>
+
+          <div className="booking-date">
+            <span>{month}</span>
+            <strong>{day}</strong>
+          </div>
+
+        </section>
+
+        {/* Price and Payment Section */}
+        <section className="booking-details-grid">
+
+          <div className="booking-left-column">
+
+            {/* Price Breakdown */}
+            <div className="price-breakdown-card">
+
+              <h3>
+                <Ticket size={20} />
+                Price Breakdown
+              </h3>
+
+              {tickets.map((ticket) => (
+                <div className="price-row" key={ticket.id}>
+                  <span>
+                    {ticket.name} × {ticket.quantity}
+                  </span>
+
+                  <strong>
+                    ₹{(
+                      ticket.price * ticket.quantity
+                    ).toLocaleString("en-IN")}
+                  </strong>
+                </div>
+              ))}
+
+              <div className="price-row">
+                <span>Convenience Fee</span>
+                <strong>₹{convenienceFee}</strong>
+              </div>
+
+              <div className="price-row">
+                <span>Taxes (18% GST)</span>
+                <strong>₹{gst}</strong>
+              </div>
+
+              <div className="price-total-row">
+                <strong>Total Amount</strong>
+                <strong>
+                  ₹{totalAmount.toLocaleString("en-IN")}
+                </strong>
+              </div>
+
+            </div>
+
+            {/* Security Card */}
+            <div className="booking-security-card">
+
+              <ShieldCheck size={27} />
+
+              <div>
+                <h4>Your Booking is secure</h4>
+                <p>
+                  Your information is safe and protected.
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+
+          {/* Payment Card */}
+          <div className="booking-payment-card">
+
+            <div className="payment-logo">
+              <Ticket size={30} />
+            </div>
+
+            <h3>Total Amount</h3>
+
+            <h1>
+              ₹{totalAmount.toLocaleString("en-IN")}
+            </h1>
+
+            <button type="button" onClick={handlePayment}>
+              Proceed to Payment
+              <ArrowRight size={18} />
+            </button>
+
+            <p className="secure-payment-text">
+              <ShieldCheck size={14} />
+              Secure Payment
+            </p>
+
+          </div>
+
+        </section>
+
+      </main>
+
+      <Footer />
+
+    </div>
+  );
+}
+
+export default BookingSummaryPage;

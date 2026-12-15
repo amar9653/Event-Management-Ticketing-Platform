@@ -1170,3 +1170,23 @@
     bottom: 24px;
   }
 }
+
+.ticket-quantity {
+  display: flex;
+  align-items: center;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quantity-controls button {
+  cursor: pointer;
+  padding: 6px 12px;
+}
+
+.quantity-controls span {
+  font-weight: 600;
+}

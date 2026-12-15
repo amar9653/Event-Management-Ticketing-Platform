@@ -1,0 +1,931 @@
+
+/* =========================
+   MAIN PAGE
+========================= */
+
+.booking-summary-page {
+  background: #ffffff;
+  min-height: 100vh;
+  color: #171717;
+  overflow-x: hidden;
+}
+
+/* =========================
+   BOOKING BANNER
+========================= */
+
+.booking-banner {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 190, 170, 0.25),
+      rgba(220, 40, 130, 0.25)
+    ),
+    url("/images/background.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  height: 300px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Actual SVG Wave Curve */
+
+.booking-banner::after {
+  content: "";
+  position: absolute;
+
+  bottom: -1px;
+  left: 0;
+
+  width: 100%;
+  height: 65px;
+
+  z-index: 1;
+  pointer-events: none;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 22 C180 8 260 18 430 43 C620 73 790 93 990 63 C1180 35 1300 15 1440 28 L1440 100 L0 100 Z' fill='white'/%3E%3C/svg%3E");
+
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.booking-banner .eventora-navbar {
+  position: absolute !important;
+
+  top: 20px !important;
+  left: 50% !important;
+
+  transform: translateX(-50%) !important;
+
+  width: calc(100% - 100px) !important;
+  max-width: 1450px !important;
+
+  margin: 0 !important;
+  box-sizing: border-box !important;
+
+  z-index: 10;
+}
+
+/* =========================
+   BANNER CONTENT
+========================= */
+
+.booking-banner-content {
+  max-width: 1250px;
+  margin: auto;
+
+  padding: 115px 25px 20px;
+
+  position: relative;
+  z-index: 2;
+}
+
+.back-events-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  border: none;
+  border-radius: 20px;
+
+  background: #ffffff;
+  padding: 8px 15px;
+
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.back-events-btn:hover {
+  background: #fff0e9;
+}
+
+.booking-banner-content h2 {
+  color: #171717;
+  font-size: 28px;
+  font-weight: 700;
+
+  margin: 15px 0 0;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.booking-container {
+  max-width: 1250px;
+  margin: 25px auto 55px;
+  padding: 0 25px;
+}
+
+/* =========================
+   EVENT INFORMATION CARD
+========================= */
+
+.booking-event-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  padding: 12px;
+
+  border: 1px solid #dedede;
+  border-radius: 14px;
+
+  box-shadow: 0 2px 8px #0000000d;
+  background: #ffffff;
+}
+
+.booking-event-image {
+  width: 175px;
+  height: 110px;
+
+  flex-shrink: 0;
+
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.booking-event-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  display: block;
+}
+
+.booking-event-info h3 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.booking-event-info p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  font-size: 13px;
+  color: #666666;
+
+  margin: 7px 0;
+}
+
+.event-tags {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.event-tags span {
+  background: #fff0e9;
+  color: #ed714e;
+
+  padding: 7px 15px;
+  border-radius: 20px;
+
+  font-size: 12px;
+}
+
+.booking-date {
+  margin-left: auto;
+  margin-right: 15px;
+
+  background: #fff0e9;
+  padding: 8px 12px;
+
+  border-radius: 8px;
+  text-align: center;
+}
+
+.booking-date span {
+  display: block;
+  color: #ed714e;
+  font-size: 11px;
+}
+
+.booking-date strong {
+  font-size: 20px;
+}
+
+/* =========================
+   BOOKING DETAILS LAYOUT
+========================= */
+
+.booking-details-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 0.9fr;
+  gap: 25px;
+
+  margin-top: 30px;
+  align-items: stretch;
+}
+
+.booking-left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* =========================
+   PRICE BREAKDOWN
+========================= */
+
+.price-breakdown-card {
+  background: #fff0eb;
+  border-radius: 15px;
+  padding: 25px;
+}
+
+.price-breakdown-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  font-size: 20px;
+  margin-bottom: 25px;
+}
+
+.price-breakdown-card h3 svg {
+  color: #ed714e;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin: 18px 0;
+  font-size: 14px;
+}
+
+.price-row strong {
+  white-space: nowrap;
+}
+
+.price-total-row {
+  background: #ffd1c9;
+
+  margin: 22px -25px -25px;
+  padding: 17px 25px;
+
+  border-radius: 0 0 15px 15px;
+
+  display: flex;
+  justify-content: space-between;
+
+  font-size: 19px;
+}
+
+.price-total-row strong:last-child {
+  color: #ed603e;
+}
+
+/* =========================
+   SECURITY CARD
+========================= */
+
+.booking-security-card {
+  background: #fff0eb;
+
+  border-radius: 14px;
+  padding: 20px 22px;
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.booking-security-card svg {
+  color: #40ba85;
+  flex-shrink: 0;
+}
+
+.booking-security-card h4 {
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.booking-security-card p {
+  font-size: 12px;
+  color: #777777;
+  margin: 0;
+}
+
+/* =========================
+   PAYMENT CARD
+========================= */
+
+.booking-payment-card {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(218, 48, 124, 0.48),
+      rgba(198, 32, 112, 0.72)
+    ),
+    url("/images/music-event.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  border-radius: 18px;
+  padding: 35px 20px;
+
+  color: #ffffff;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 100%;
+  overflow: hidden;
+}
+
+.payment-logo {
+  width: 65px;
+  height: 65px;
+
+  border: 1px solid #ffffff80;
+  border-radius: 50%;
+
+  display: grid;
+  place-items: center;
+
+  margin-bottom: 20px;
+}
+
+.booking-payment-card h3 {
+  font-size: 21px;
+  color: #ffffff;
+}
+
+.booking-payment-card h1 {
+  font-size: 42px;
+  margin: 15px 0 30px;
+
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.booking-payment-card button {
+  width: 100%;
+  max-width: 280px;
+
+  background: #f04d24;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 25px;
+
+  padding: 15px 18px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.booking-payment-card button:hover {
+  background: #dc3e1b;
+}
+
+.secure-payment-text {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  margin-top: 18px;
+  font-size: 12px;
+  color: #ffffff;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 768px) {
+
+  .booking-banner {
+    height: 220px;
+  }
+
+  .booking-banner::after {
+    height: 50px;
+  }
+
+  .booking-banner .eventora-navbar {
+    top: 12px !important;
+    width: calc(100% - 30px) !important;
+  }
+
+  .booking-banner-content {
+    padding: 120px 20px 20px;
+  }
+
+  .booking-banner-content h2 {
+    font-size: 24px;
+  }
+
+  .booking-container {
+    padding: 0 18px;
+    margin-top: 20px;
+  }
+
+  .booking-details-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .booking-event-card {
+    gap: 12px;
+  }
+
+  .booking-event-image {
+    width: 105px;
+    height: 90px;
+  }
+
+  .booking-event-info h3 {
+    font-size: 14px;
+  }
+
+  .booking-event-info p {
+    font-size: 11px;
+  }
+
+  .booking-date {
+    display: none;
+  }
+
+  .booking-payment-card {
+    min-height: 350px;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 420px) {
+
+  .booking-banner {
+    height: 220px;
+  }
+
+  .booking-event-card {
+    align-items: flex-start;
+  }
+
+  .booking-event-image {
+    width: 90px;
+    height: 85px;
+  }
+
+  .booking-event-info p {
+    font-size: 10px;
+  }
+
+  .price-breakdown-card {
+    padding: 18px;
+  }
+
+  .price-total-row {
+    margin: 22px -18px -18px;
+    padding: 15px 18px;
+  }
+
+  .booking-payment-card h1 {
+    font-size: 35px;
+  }
+}
+
+/* =================================
+   DESKTOP VIEW
+================================= */
+
+@media (min-width: 1200px) {
+
+  .booking-banner {
+    height: 300px;
+  }
+
+  .booking-banner::after {
+    height: 75px;
+  }
+
+  .booking-banner-content {
+    max-width: 1250px;
+    padding: 115px 25px 20px;
+  }
+
+  .booking-container {
+    max-width: 1250px;
+    padding: 0 25px;
+    margin: 25px auto 55px;
+  }
+
+  .booking-details-grid {
+    grid-template-columns: 1.6fr 0.9fr;
+    gap: 25px;
+  }
+
+  .booking-event-image {
+    width: 175px;
+    height: 110px;
+  }
+
+  .booking-payment-card {
+    min-height: 350px;
+  }
+}
+
+/* =================================
+   LAPTOP VIEW
+================================= */
+
+@media (min-width: 769px) and (max-width: 1199px) {
+
+  .booking-banner {
+    height: 280px;
+  }
+
+  .booking-banner::after {
+    height: 65px;
+  }
+
+  .booking-banner-content {
+    padding: 110px 35px 20px;
+  }
+
+  .booking-container {
+    max-width: 100%;
+    padding: 0 35px;
+  }
+
+  .booking-details-grid {
+    grid-template-columns: 1.4fr 1fr;
+    gap: 20px;
+  }
+
+  .booking-event-image {
+    width: 150px;
+    height: 100px;
+  }
+
+  .price-breakdown-card {
+    padding: 22px;
+  }
+
+  .price-total-row {
+    margin-left: -22px;
+    margin-right: -22px;
+    margin-bottom: -22px;
+    padding: 17px 22px;
+  }
+
+  .booking-payment-card {
+    min-height: 350px;
+    padding: 25px 15px;
+  }
+}
+
+/* =================================
+   TABLET VIEW
+================================= */
+
+@media (max-width: 768px) {
+
+  .booking-banner {
+    height: 240px;
+  }
+
+  .booking-banner::after {
+    height: 55px;
+  }
+
+  .booking-banner .eventora-navbar {
+    top: 12px !important;
+    width: calc(100% - 30px) !important;
+  }
+
+  .booking-banner-content {
+    padding: 120px 25px 20px;
+  }
+
+  .booking-banner-content h2 {
+    font-size: 25px;
+    margin-top: 18px;
+  }
+
+  .booking-container {
+    width: 100%;
+    padding: 0 25px;
+    margin: 20px auto 40px;
+  }
+
+  .booking-event-card {
+    gap: 15px;
+  }
+
+  .booking-event-image {
+    width: 130px;
+    height: 100px;
+  }
+
+  .booking-event-info h3 {
+    font-size: 16px;
+  }
+
+  .booking-details-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .booking-payment-card {
+    min-height: 340px;
+  }
+
+  .booking-payment-card h1 {
+    font-size: 38px;
+  }
+}
+
+/* =================================
+   MOBILE VIEW
+================================= */
+
+@media (max-width: 576px) {
+
+  /* Banner */
+
+  .booking-banner {
+    height: 220px;
+  }
+
+  .booking-banner::after {
+    height: 45px;
+  }
+
+  .booking-banner .eventora-navbar {
+    top: 10px !important;
+    width: calc(100% - 24px) !important;
+    padding: 10px 12px !important;
+  }
+
+  /* Keep navbar compact on mobile */
+
+  .eventora-navbar .eventora-logo {
+    font-size: 15px;
+  }
+
+  .eventora-navbar .eventora-logo svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .eventora-navbar .nav-links {
+    display: none;
+  }
+
+  .eventora-navbar .nav-actions {
+    gap: 7px;
+  }
+
+  .eventora-navbar .nav-actions a {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+
+  /* Banner heading */
+
+  .booking-banner-content {
+    padding: 115px 20px 20px;
+  }
+
+  .back-events-btn {
+    padding: 7px 12px;
+    font-size: 11px;
+  }
+
+  .booking-banner-content h2 {
+    font-size: 22px;
+    margin-top: 15px;
+  }
+
+  /* Main container */
+
+  .booking-container {
+    padding: 0 15px;
+    margin: 18px auto 35px;
+  }
+
+  /* Event card */
+
+  .booking-event-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 12px;
+  }
+
+  .booking-event-image {
+    width: 105px;
+    height: 95px;
+    border-radius: 9px;
+  }
+
+  .booking-event-info {
+    min-width: 0;
+  }
+
+  .booking-event-info h3 {
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+
+  .booking-event-info p {
+    font-size: 10px;
+    gap: 5px;
+    margin: 6px 0;
+  }
+
+  .booking-event-info p svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+  }
+
+  .event-tags {
+    gap: 5px;
+    margin-top: 7px;
+  }
+
+  .event-tags span {
+    padding: 5px 9px;
+    font-size: 9px;
+  }
+
+  .booking-date {
+    display: none;
+  }
+
+  /* Booking details */
+
+  .booking-details-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 20px;
+  }
+
+  .booking-left-column {
+    gap: 15px;
+  }
+
+  /* Price breakdown */
+
+  .price-breakdown-card {
+    padding: 18px;
+    border-radius: 12px;
+  }
+
+  .price-breakdown-card h3 {
+    font-size: 17px;
+    gap: 9px;
+    margin-bottom: 20px;
+  }
+
+  .price-breakdown-card h3 svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .price-row {
+    font-size: 12px;
+    margin: 16px 0;
+  }
+
+  .price-total-row {
+    margin: 20px -18px -18px;
+    padding: 15px 18px;
+    font-size: 16px;
+  }
+
+  /* Security card */
+
+  .booking-security-card {
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .booking-security-card svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .booking-security-card h4 {
+    font-size: 12px;
+  }
+
+  .booking-security-card p {
+    font-size: 10px;
+  }
+
+  /* Payment card */
+
+  .booking-payment-card {
+    min-height: 330px;
+    padding: 25px 18px;
+    border-radius: 15px;
+  }
+
+  .payment-logo {
+    width: 55px;
+    height: 55px;
+    margin-bottom: 15px;
+  }
+
+  .booking-payment-card h3 {
+    font-size: 18px;
+  }
+
+  .booking-payment-card h1 {
+    font-size: 34px;
+    margin: 12px 0 22px;
+  }
+
+  .booking-payment-card button {
+    max-width: 260px;
+    padding: 13px 15px;
+    font-size: 13px;
+  }
+
+  .secure-payment-text {
+    font-size: 10px;
+    margin-top: 14px;
+  }
+}
+
+/* =================================
+   EXTRA SMALL MOBILE
+================================= */
+
+@media (max-width: 380px) {
+
+  .booking-banner {
+    height: 205px;
+  }
+
+  .booking-banner-content {
+    padding-top: 110px;
+  }
+
+  .booking-banner-content h2 {
+    font-size: 20px;
+  }
+
+  .booking-event-image {
+    width: 85px;
+    height: 85px;
+  }
+
+  .booking-event-info h3 {
+    font-size: 12px;
+  }
+
+  .booking-event-info p {
+    font-size: 9px;
+  }
+
+  .eventora-navbar .nav-actions a {
+    padding: 7px 9px;
+    font-size: 10px;
+  }
+
+  .price-breakdown-card {
+    padding: 15px;
+  }
+
+  .price-total-row {
+    margin: 20px -15px -15px;
+    padding: 14px 15px;
+    font-size: 14px;
+  }
+
+  .booking-payment-card h1 {
+    font-size: 30px;
+  }
+}
