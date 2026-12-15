@@ -7,17 +7,14 @@ function Footer() {
     <footer className="eventora-footer">
       <div className="footer-container">
 
-        {/* Brand Section */}
         <div className="footer-brand">
           <div className="footer-logo">
             <span className="footer-ticket">◇</span>
             <h2>Eventora<span>.</span></h2>
           </div>
-
           <p>Events. Tickets. Memories.</p>
         </div>
 
-        {/* Quick Links */}
         <div className="footer-column">
           <h3>Quick Links</h3>
           <Link to="/">Home</Link>
@@ -26,7 +23,6 @@ function Footer() {
           <Link to="/contact">Contact</Link>
         </div>
 
-        {/* Support */}
         <div className="footer-column">
           <h3>Support</h3>
           <Link to="/faqs">FAQs</Link>
@@ -34,54 +30,21 @@ function Footer() {
           <Link to="/privacy">Privacy Policy</Link>
         </div>
 
-        {/* Social Media */}
         <div className="footer-column">
           <h3>Follow Us</h3>
 
           <div className="social-icons">
-            <a
-              href="https://instagram.com"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Instagram"
-            >
-              ◎
-            </a>
-
-            <a
-              href="https://youtube.com"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="YouTube"
-            >
-              ▶
-            </a>
-
-            <a
-              href="https://facebook.com"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Facebook"
-            >
-              f
-            </a>
-
-            <a
-              href="https://x.com"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="X"
-            >
-              𝕏
-            </a>
+            <a href="https://instagram.com" target="_blank" rel="noreferrer">◎</a>
+            <a href="https://youtube.com" target="_blank" rel="noreferrer">▶</a>
+            <a href="https://facebook.com" target="_blank" rel="noreferrer">f</a>
+            <a href="https://x.com" target="_blank" rel="noreferrer">𝕏</a>
           </div>
         </div>
 
       </div>
 
-      {/* Bottom Section */}
       <div className="footer-bottom">
-        <p>2026 KindConnect. All rights reserved.</p>
+        <p>© 2026 Eventora. All rights reserved.</p>
 
         <div className="footer-bottom-links">
           <Link to="/privacy">Privacy Policy</Link>

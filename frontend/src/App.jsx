@@ -5,6 +5,8 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Events from "./pages/Events";
+import EventDetails from "./pages/EventDetails";
+
 
 function ScrollToSection() {
   const location = useLocation();
@@ -36,7 +38,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/events" element={<Events />} />
-        <Route path="/events/:id" element={<h1>Event Details Page</h1>} />
+        <Route path="/events/:id" element={<EventDetails />} />
         <Route path="/login" element={<h1>Login Page</h1>} />
         <Route path="/register" element={<h1>Register Page</h1>} />
       </Routes>

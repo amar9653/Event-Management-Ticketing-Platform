@@ -1,5 +1,6 @@
 
 import { Heart } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import "../styles/UpcomingEvents.css";
 
 const events = [
@@ -46,6 +47,8 @@ const events = [
 ];
 
 function UpcomingEvents() {
+  const navigate = useNavigate();
+
   return (
     <section className="upcoming-section">
       <div className="upcoming-container">
@@ -90,7 +93,10 @@ function UpcomingEvents() {
                   </p>
                 </div>
 
-                <button className="details-btn">
+                <button
+                  className="details-btn"
+                  onClick={() => navigate(`/events/${event.id}`)}
+                >
                   View Details
                 </button>
 
