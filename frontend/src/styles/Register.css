@@ -1,0 +1,81 @@
+
+/* Registration Card */
+
+.register-card {
+  height: 500px;
+}
+
+/* Registration Form Spacing */
+
+.register-card .auth-form-section {
+  padding: 25px 45px;
+}
+
+/* Logo */
+
+.register-card .auth-logo {
+  margin-bottom: 10px;
+}
+
+/* Heading */
+
+.register-card .auth-form-section h2 {
+  font-size: 24px;
+}
+
+.register-card .auth-subtitle {
+  margin-bottom: 18px;
+}
+
+/* Input Fields */
+
+.register-card .auth-input {
+  height: 38px;
+  margin-bottom: 10px;
+}
+
+/* Sign Up Button */
+
+.register-card .auth-submit {
+  margin-top: 5px;
+}
+
+/* Social Login */
+
+.register-card .auth-divider {
+  margin: 14px 0 10px;
+}
+
+/* Bottom Login Link */
+
+.register-card .auth-bottom {
+  margin-top: 15px;
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+  .register-card {
+    height: auto;
+  }
+
+  .register-card .auth-form-section {
+    padding: 25px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .register-card {
+    height: auto;
+  }
+
+  .register-card .auth-image {
+    height: 220px;
+  }
+
+  .register-card .auth-form-section {
+    padding: 30px 24px;
+  }
+}

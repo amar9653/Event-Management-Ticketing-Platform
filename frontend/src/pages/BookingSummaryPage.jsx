@@ -56,9 +56,9 @@ function BookingSummaryPage() {
 
   const month = Number.isNaN(eventDate.getTime())
     ? ""
-    : eventDate
-        .toLocaleString("en-US", { month: "short" })
-        .toUpperCase();
+    : eventDate.toLocaleString("en-US", {
+        month: "short",
+      }).toUpperCase();
 
   const day = Number.isNaN(eventDate.getTime())
     ? ""
@@ -71,7 +71,7 @@ function BookingSummaryPage() {
   return (
     <div className="booking-summary-page">
 
-      {/* Header and Navbar */}
+      {/* Booking Banner */}
       <section className="booking-banner">
 
         <Navbar />
@@ -130,9 +130,10 @@ function BookingSummaryPage() {
 
         </section>
 
-        {/* Price and Payment Section */}
+        {/* Price and Payment Layout */}
         <section className="booking-details-grid">
 
+          {/* Left Column */}
           <div className="booking-left-column">
 
             {/* Price Breakdown */}
@@ -169,6 +170,7 @@ function BookingSummaryPage() {
 
               <div className="price-total-row">
                 <strong>Total Amount</strong>
+
                 <strong>
                   ₹{totalAmount.toLocaleString("en-IN")}
                 </strong>
@@ -183,6 +185,7 @@ function BookingSummaryPage() {
 
               <div>
                 <h4>Your Booking is secure</h4>
+
                 <p>
                   Your information is safe and protected.
                 </p>
@@ -192,7 +195,7 @@ function BookingSummaryPage() {
 
           </div>
 
-          {/* Payment Card */}
+          {/* Right Column - Total Amount */}
           <div className="booking-payment-card">
 
             <div className="payment-logo">
@@ -205,7 +208,10 @@ function BookingSummaryPage() {
               ₹{totalAmount.toLocaleString("en-IN")}
             </h1>
 
-            <button type="button" onClick={handlePayment}>
+            <button
+              type="button"
+              onClick={handlePayment}
+            >
               Proceed to Payment
               <ArrowRight size={18} />
             </button>

@@ -7,6 +7,11 @@ import Home from "./pages/Home";
 import Events from "./pages/Events";
 import EventDetails from "./pages/EventDetails";
 import BookingSummaryPage from "./pages/BookingSummaryPage";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import ForgotPassword from "./pages/ForgotPassword";
+import VerifyOTP from "./pages/VerifyOTP";
+import ResetPassword from "./pages/ResetPassword";
 
 function ScrollToSection() {
   const location = useLocation();
@@ -35,25 +40,33 @@ function App() {
   const isBookingSummary =
     location.pathname === "/booking-summary";
 
+  const isAuthPage =
+    location.pathname === "/login" ||
+    location.pathname === "/register" ||
+    location.pathname === "/forgot-password";
+
   return (
     <>
       <ScrollToSection />
 
-      {!isBookingSummary && <Navbar />}
+      {!isBookingSummary && !isAuthPage && <Navbar />}
 
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/events" element={<Events />} />
         <Route path="/events/:id" element={<EventDetails />} />
 
-        <Route path="/login" element={<h1>Login Page</h1>} />
-        <Route path="/register" element={<h1>Register Page</h1>} />
-
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/verify-otp" element={<VerifyOTP />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
         <Route
           path="/booking-summary"
           element={<BookingSummaryPage />}
         />
       </Routes>
+
     </>
   );
 }

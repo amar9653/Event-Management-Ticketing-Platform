@@ -220,10 +220,9 @@
 
 .booking-details-grid {
   display: grid;
-  grid-template-columns: 1.6fr 0.9fr;
-  gap: 25px;
-
-  margin-top: 30px;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 18px;
+  margin-top: 22px;
   align-items: stretch;
 }
 
@@ -733,55 +732,31 @@
   }
 
   /* Event card */
+.booking-event-card {
+  gap: 18px;
+  padding: 10px;
+  border-radius: 12px;
+}
 
-  .booking-event-card {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px;
-    border-radius: 12px;
-  }
+.booking-event-image {
+  width: 130px;
+  height: 88px;
+}
 
-  .booking-event-image {
-    width: 105px;
-    height: 95px;
-    border-radius: 9px;
-  }
+.booking-event-info h3 {
+  font-size: 16px;
+  margin-bottom: 9px;
+}
 
-  .booking-event-info {
-    min-width: 0;
-  }
+.booking-event-info p {
+  font-size: 12px;
+  margin: 6px 0;
+}
 
-  .booking-event-info h3 {
-    font-size: 13px;
-    margin-bottom: 8px;
-  }
-
-  .booking-event-info p {
-    font-size: 10px;
-    gap: 5px;
-    margin: 6px 0;
-  }
-
-  .booking-event-info p svg {
-    width: 12px;
-    height: 12px;
-    flex-shrink: 0;
-  }
-
-  .event-tags {
-    gap: 5px;
-    margin-top: 7px;
-  }
-
-  .event-tags span {
-    padding: 5px 9px;
-    font-size: 9px;
-  }
-
-  .booking-date {
-    display: none;
-  }
+.event-tags span {
+  padding: 6px 12px;
+  font-size: 11px;
+}
 
   /* Booking details */
 
@@ -928,4 +903,205 @@
   .booking-payment-card h1 {
     font-size: 30px;
   }
+}
+/* Match UI/UX reference spacing */
+
+.booking-summary-page {
+  min-height: auto;
+}
+
+.booking-container {
+  margin-top: 15px;
+  margin-bottom: 25px;
+}
+
+.booking-details-grid {
+  grid-template-columns: 1.4fr 1fr;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.booking-left-column {
+  gap: 15px;
+}
+
+.price-breakdown-card {
+  padding: 20px;
+}
+
+.price-breakdown-card h3 {
+  margin-bottom: 20px;
+}
+
+.price-row {
+  margin: 15px 0;
+}
+
+.price-total-row {
+  margin: 20px -20px -20px;
+  padding: 15px 20px;
+}
+
+.booking-security-card {
+  padding: 15px 20px;
+}
+
+.booking-payment-card {
+  min-height: 320px;
+  padding: 25px 20px;
+}
+
+/* Keep footer close to booking content */
+.booking-summary-page > *:last-child {
+  margin-top: 0 !important;
+}
+/* Full screen booking page layout */
+
+.booking-summary-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.booking-summary-page main.booking-container {
+  flex: 1 0 auto;
+  min-height: auto;
+  margin-bottom: 25px;
+}
+
+.booking-summary-page .eventora-footer {
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+
+/* =================================
+   FINAL FIGMA DESIGN MATCH
+================================= */
+
+/* Page height should follow its content */
+
+.booking-summary-page {
+  min-height: 100vh;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Remove the unnecessary full-screen main height */
+
+.booking-summary-page > main.booking-container {
+  width: 100%;
+  min-height: 0 !important;
+  height: auto;
+  flex: 0 0 auto;
+  margin: 20px auto 30px;
+}
+
+/* Event card spacing */
+
+.booking-event-card {
+  margin-bottom: 0;
+}
+
+/* Match Figma column proportions */
+
+.booking-details-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 18px;
+  margin-top: 22px;
+  align-items: stretch;
+}
+
+.booking-left-column {
+  gap: 15px;
+}
+
+/* Price breakdown */
+
+.price-breakdown-card {
+  padding: 20px;
+}
+
+.price-breakdown-card h3 {
+  margin-bottom: 18px;
+}
+
+.price-row {
+  margin: 13px 0;
+}
+
+.price-total-row {
+  margin: 20px -20px -20px;
+  padding: 15px 20px;
+}
+
+/* Security card */
+
+.booking-security-card {
+  padding: 15px 20px;
+}
+
+/* Total amount card */
+
+.booking-payment-card {
+  min-height: 0;
+  height: 100%;
+  padding: 22px 18px;
+  border-radius: 18px;
+}
+
+.booking-payment-card h1 {
+  font-size: 38px;
+  margin: 12px 0 22px;
+}
+
+.booking-payment-card button {
+  max-width: 260px;
+}
+
+/* Footer directly after booking content */
+
+.booking-summary-page > .eventora-footer {
+  margin-top: 0 !important;
+  flex-shrink: 0;
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 768px) {
+  .booking-details-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .booking-payment-card {
+    min-height: 300px;
+    height: auto;
+  }
+
+  .booking-summary-page > main.booking-container {
+    margin-bottom: 25px;
+  }
+}
+
+/* Keep footer at bottom of screen */
+
+.booking-summary-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.booking-summary-page > main.booking-container {
+  flex: 1 0 auto;
+  min-height: 0 !important;
+  height: auto;
+  margin-bottom: 25px;
+}
+
+.booking-summary-page > .eventora-footer {
+  margin-top: auto !important;
+  flex-shrink: 0;
 }
