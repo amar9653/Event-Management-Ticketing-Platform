@@ -12,6 +12,14 @@ import Register from "./pages/Register";
 import ForgotPassword from "./pages/ForgotPassword";
 import VerifyOTP from "./pages/VerifyOTP";
 import ResetPassword from "./pages/ResetPassword";
+import SeatSelection from "./pages/SeatSelection";
+import Checkout from "./pages/Checkout";
+import Payment from "./pages/Payment";
+import BookingSuccess from "./pages/BookingSuccess";
+import MyBookings from "./pages/MyBookings";
+import UserDashboard from "./pages/UserDashboard";
+import AdminDashboard from "./pages/AdminDashboard";
+import OrganizerDashboard from "./pages/OrganizerDashboard";
 
 function ScrollToSection() {
   const location = useLocation();
@@ -37,8 +45,10 @@ function ScrollToSection() {
 function App() {
   const location = useLocation();
 
-  const isBookingSummary =
-    location.pathname === "/booking-summary";
+  const isBookingSummary = location.pathname === "/booking-summary";
+  const isAdminDashboard = location.pathname === "/admin-dashboard";
+  const isOrganizerDashboard =
+  location.pathname === "/organizer-dashboard";
 
   const isAuthPage =
     location.pathname === "/login" ||
@@ -49,12 +59,26 @@ function App() {
     <>
       <ScrollToSection />
 
-      {!isBookingSummary && !isAuthPage && <Navbar />}
+      {!isBookingSummary &&
+  !isAuthPage &&
+  !isAdminDashboard &&
+  !isOrganizerDashboard && <Navbar />}
 
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/events" element={<Events />} />
         <Route path="/events/:id" element={<EventDetails />} />
+        <Route path="/events/:id/seats" element={<SeatSelection />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/payment" element={<Payment />} />
+        <Route path="/booking-success" element={<BookingSuccess />} />
+        <Route path="/my-bookings" element={<MyBookings />} />
+        <Route path="/user-dashboard" element={<UserDashboard />} />
+        <Route path="/admin-dashboard" element={<AdminDashboard />} />
+        <Route
+  path="/organizer-dashboard"
+  element={<OrganizerDashboard />}
+/>
 
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />

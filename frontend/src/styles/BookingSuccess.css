@@ -1,0 +1,200 @@
+
+.booking-success-page {
+  min-height: 100vh;
+  background: #fff8f5;
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+}
+
+.success-card {
+  width: 100%;
+  max-width: 650px;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 22px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.success-icon {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: #e4f8e9;
+  color: #229b50;
+  font-size: 45px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.success-label {
+  color: #fa4818;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.success-card h1 {
+  color: #242424;
+  font-size: 32px;
+  margin: 12px 0;
+}
+
+.success-message {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.success-booking-id {
+  background: #fff0eb;
+  padding: 16px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.success-booking-id span {
+  color: #777;
+  font-size: 13px;
+}
+
+.success-booking-id strong {
+  color: #fa4818;
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+.success-divider {
+  height: 1px;
+  background: #eee;
+  margin: 25px 0;
+}
+
+.success-event-details h2 {
+  font-size: 21px;
+  color: #292929;
+  margin-bottom: 12px;
+}
+
+.success-event-details p {
+  color: #777;
+  font-size: 14px;
+  margin: 7px 0;
+}
+
+.success-ticket-details {
+  text-align: left;
+}
+
+.success-ticket-details h3 {
+  font-size: 18px;
+  margin-bottom: 18px;
+  color: #292929;
+}
+
+.success-detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f1f1f1;
+  font-size: 14px;
+}
+
+.success-detail-row span {
+  color: #777;
+}
+
+.success-detail-row strong {
+  color: #292929;
+  text-align: right;
+}
+
+.success-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22px;
+  padding: 18px;
+  background: #fff0eb;
+  border-radius: 12px;
+}
+
+.success-total span {
+  font-weight: 600;
+}
+
+.success-total strong {
+  color: #fa4818;
+  font-size: 23px;
+}
+
+.success-demo-note {
+  margin-top: 18px;
+  color: #888;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.success-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.success-buttons button {
+  flex: 1;
+  padding: 14px 12px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.success-home-btn {
+  background: #fa4818;
+  color: white;
+  border: 1px solid #fa4818;
+}
+
+.success-home-btn:hover {
+  background: #d93e12;
+}
+
+.success-explore-btn {
+  background: white;
+  color: #fa4818;
+  border: 1px solid #fa4818;
+}
+
+.success-explore-btn:hover {
+  background: #fff0eb;
+}
+
+@media (max-width: 600px) {
+  .success-card {
+    padding: 25px 18px;
+  }
+
+  .success-card h1 {
+    font-size: 26px;
+  }
+
+  .success-buttons {
+    flex-direction: column;
+  }
+
+  .success-detail-row {
+    font-size: 12px;
+  }
+}

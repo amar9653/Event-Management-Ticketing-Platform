@@ -33,7 +33,6 @@ function TicketTypes({ event }) {
     },
   ];
 
-  // Update ticket quantity
   const updateQuantity = (ticketId, change) => {
     setQuantities((previous) => ({
       ...previous,
@@ -41,7 +40,6 @@ function TicketTypes({ event }) {
     }));
   };
 
-  // Get selected tickets
   const selectedTickets = tickets
     .filter((ticket) => quantities[ticket.id] > 0)
     .map((ticket) => ({
@@ -49,24 +47,23 @@ function TicketTypes({ event }) {
       quantity: quantities[ticket.id],
     }));
 
-  // Calculate total tickets
   const totalTickets = selectedTickets.reduce(
     (total, ticket) => total + ticket.quantity,
     0
   );
 
-  // Navigate to Booking Summary
+  // Navigate to seat selection
   const handleBookNow = () => {
     if (totalTickets === 0) {
       alert("Please select at least one ticket.");
       return;
     }
 
-    navigate("/booking-summary", {
+    navigate(`/events/${id}/seats`, {
       state: {
-        event: event,
-        eventId: id,
+        event,
         tickets: selectedTickets,
+        requiredSeats: totalTickets,
       },
     });
   };
@@ -76,22 +73,29 @@ function TicketTypes({ event }) {
       <h2>Ticket Types</h2>
 
       <div className="ticket-box">
+
         <div className="ticket-header">
           <h3>SELECT TICKETS</h3>
-          <button type="button">View Seats</button>
+
+          <span>
+            {totalTickets} ticket(s) selected
+          </span>
         </div>
 
         {tickets.map((ticket) => (
           <div className="ticket-item" key={ticket.id}>
+
             <div>
               <h4>{ticket.name}</h4>
               <p>{ticket.description}</p>
+
               <h3>
                 ₹{ticket.price.toLocaleString("en-IN")}
               </h3>
             </div>
 
             <div className="ticket-quantity">
+
               {quantities[ticket.id] === 0 ? (
                 <button
                   type="button"
@@ -101,6 +105,7 @@ function TicketTypes({ event }) {
                 </button>
               ) : (
                 <div className="quantity-controls">
+
                   <button
                     type="button"
                     onClick={() => updateQuantity(ticket.id, -1)}
@@ -116,17 +121,23 @@ function TicketTypes({ event }) {
                   >
                     +
                   </button>
+
                 </div>
               )}
+
             </div>
           </div>
         ))}
 
         <div className="ticket-footer">
-          <button type="button" onClick={handleBookNow}>
-            Book Now ({totalTickets})
+          <button
+            type="button"
+            onClick={handleBookNow}
+          >
+            Select Seats ({totalTickets})
           </button>
         </div>
+
       </div>
     </section>
   );

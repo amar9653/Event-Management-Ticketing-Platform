@@ -64,20 +64,24 @@ function BookingSummaryPage() {
     ? ""
     : eventDate.getDate();
 
+  // Navigate to Checkout instead of Login
   const handlePayment = () => {
-    navigate("/login");
+    navigate("/checkout", {
+      state: {
+        event,
+        tickets,
+        totalAmount,
+      },
+    });
   };
 
   return (
     <div className="booking-summary-page">
 
-      {/* Booking Banner */}
       <section className="booking-banner">
-
         <Navbar />
 
         <div className="booking-banner-content">
-
           <button
             className="back-events-btn"
             type="button"
@@ -88,14 +92,11 @@ function BookingSummaryPage() {
           </button>
 
           <h2>Booking Summary</h2>
-
         </div>
       </section>
 
-      {/* Main Booking Content */}
       <main className="booking-container">
 
-        {/* Event Information */}
         <section className="booking-event-card">
 
           <div className="booking-event-image">
@@ -103,7 +104,6 @@ function BookingSummaryPage() {
           </div>
 
           <div className="booking-event-info">
-
             <h3>{event.name}</h3>
 
             <p>
@@ -120,7 +120,6 @@ function BookingSummaryPage() {
               <span>{event.category}</span>
               <span>{event.type}</span>
             </div>
-
           </div>
 
           <div className="booking-date">
@@ -130,13 +129,10 @@ function BookingSummaryPage() {
 
         </section>
 
-        {/* Price and Payment Layout */}
         <section className="booking-details-grid">
 
-          {/* Left Column */}
           <div className="booking-left-column">
 
-            {/* Price Breakdown */}
             <div className="price-breakdown-card">
 
               <h3>
@@ -178,24 +174,19 @@ function BookingSummaryPage() {
 
             </div>
 
-            {/* Security Card */}
             <div className="booking-security-card">
-
               <ShieldCheck size={27} />
 
               <div>
                 <h4>Your Booking is secure</h4>
-
                 <p>
                   Your information is safe and protected.
                 </p>
               </div>
-
             </div>
 
           </div>
 
-          {/* Right Column - Total Amount */}
           <div className="booking-payment-card">
 
             <div className="payment-logo">
