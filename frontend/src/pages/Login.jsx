@@ -1,8 +1,9 @@
 
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+
 import {
-  Phone,
+  Mail,
   Lock,
   Eye,
   EyeOff,
@@ -52,18 +53,15 @@ function Login() {
             autoComplete="off"
           >
 
-            {/* Mobile Number */}
+            {/* Email Address */}
             <div className="auth-input">
-              <Phone size={16} />
+              <Mail size={16} />
 
               <input
-                type="tel"
-                name="login-mobile"
-                placeholder="Mobile Number"
+                type="email"
+                name="login-email"
+                placeholder="Email Address"
                 required
-                pattern="[0-9]{10}"
-                maxLength={10}
-                title="Enter a valid 10-digit mobile number"
                 autoComplete="off"
               />
             </div>
