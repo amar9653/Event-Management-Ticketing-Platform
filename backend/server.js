@@ -5,6 +5,7 @@ require("dotenv").config();
 
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
+const eventRoutes = require("./routes/eventRoutes");
 
 const app = express();
 
@@ -14,6 +15,9 @@ app.use(express.json());
 
 // Authentication Routes
 app.use("/api/auth", authRoutes);
+
+// Event Management Routes
+app.use("/api/events", eventRoutes);
 
 // Home Route
 app.get("/", (req, res) => {
@@ -38,3 +42,4 @@ const startServer = async () => {
 };
 
 startServer();
+
