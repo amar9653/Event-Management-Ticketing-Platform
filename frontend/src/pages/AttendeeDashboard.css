@@ -1,0 +1,260 @@
+
+.attendee-dashboard {
+  min-height: 100vh;
+  background: #f8f5fc;
+  font-family: 'Poppins', sans-serif;
+  padding-bottom: 50px;
+}
+
+/* Welcome Section */
+.dashboard-welcome {
+  background: #ff8fb1;
+  color: #24104f;
+  padding: 40px;
+  border-radius: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 8px 25px rgba(255, 143, 177, 0.25);
+}
+
+.dashboard-label {
+  color: #24104f;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.dashboard-welcome h1 {
+  color: #24104f;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 12px 0;
+}
+
+.dashboard-welcome p {
+  color: #4b285b;
+  margin: 0;
+}
+
+/* Welcome Actions */
+.welcome-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Logout Button */
+.logout-btn {
+  background: #24104f !important;
+  color: #ffffff !important;
+  border: 2px solid #24104f !important;
+  padding: 12px 24px !important;
+  border-radius: 8px !important;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+  background: #ffffff !important;
+  color: #24104f !important;
+  border-color: #24104f !important;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(36, 16, 79, 0.15);
+}
+
+.logout-btn:active {
+  transform: scale(0.96);
+}
+
+/* Welcome Icon */
+.welcome-icon {
+  background: #ffffff;
+  color: #24104f;
+  padding: 20px;
+  border-radius: 16px;
+}
+
+/* Dashboard Cards */
+.dashboard-card {
+  background: #ffffff;
+  padding: 28px;
+  border-radius: 18px;
+  border: 1px solid #eee6f5;
+  box-shadow: 0 5px 20px rgba(36, 16, 79, 0.06);
+  transition: 0.3s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(36, 16, 79, 0.10);
+}
+
+/* Card Heading */
+.card-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.card-heading h4 {
+  color: #24104f;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.card-icon {
+  background: #fff0f5;
+  color: #24104f;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+/* Profile Details */
+.profile-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 15px 0;
+  border-bottom: 1px solid #eee6f5;
+}
+
+.profile-item:last-child {
+  border-bottom: none;
+}
+
+.profile-item span {
+  color: #777777;
+  font-size: 13px;
+}
+
+.profile-item strong {
+  color: #24104f;
+  font-size: 15px;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+/* Empty Bookings */
+.empty-bookings {
+  text-align: center;
+  padding: 25px 10px;
+  color: #24104f;
+}
+
+.empty-bookings h5 {
+  color: #24104f;
+  font-weight: 700;
+  margin-top: 15px;
+}
+
+.empty-bookings p {
+  color: #777777;
+  font-size: 14px;
+  margin: 12px auto 20px;
+  max-width: 350px;
+}
+
+/* Explore Events Button */
+.dashboard-btn {
+  background: #24104f;
+  color: #ffffff;
+  padding: 11px 22px;
+  border-radius: 8px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+}
+
+.dashboard-btn:hover {
+  background: #ff8fb1;
+  color: #24104f;
+}
+
+/* Explore Card */
+.explore-card {
+  background: #ffffff;
+  border: 1px solid #eee6f5;
+  border-radius: 18px;
+  padding: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 5px 20px rgba(36, 16, 79, 0.06);
+}
+
+.explore-card h3 {
+  color: #24104f;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.explore-card p {
+  color: #777777;
+  margin: 8px 0 0;
+}
+
+.explore-btn {
+  background: #ff8fb1;
+  color: #24104f;
+  font-weight: 700;
+  padding: 12px 22px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  border: none;
+}
+
+.explore-btn:hover {
+  background: #24104f;
+  color: #ffffff;
+}
+
+/* Mobile Responsive */
+@media (max-width: 576px) {
+  .dashboard-welcome {
+    padding: 25px;
+  }
+
+  .dashboard-welcome h1 {
+    font-size: 23px;
+  }
+
+  .welcome-actions {
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: 12px;
+  }
+
+  .welcome-icon {
+    display: none;
+  }
+
+  .logout-btn {
+    padding: 9px 16px !important;
+    font-size: 12px;
+  }
+
+  .explore-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dashboard-card {
+    padding: 22px;
+  }
+}

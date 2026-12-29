@@ -24,6 +24,21 @@ const userSchema = new mongoose.Schema(
             type: String,
             enum: ["attendee", "organizer", "admin"],
             default: "attendee"
+        },
+
+        resetOTP: {
+            type: String,
+            default: null
+        },
+
+        resetOTPExpiry: {
+            type: Date,
+            default: null
+        },
+
+        resetOTPVerified: {
+            type: Boolean,
+            default: false
         }
     },
     {

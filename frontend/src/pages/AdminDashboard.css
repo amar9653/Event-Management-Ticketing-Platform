@@ -1,0 +1,213 @@
+/* ===== ADMIN DASHBOARD ===== */
+
+.admin-dashboard {
+  min-height: 100vh;
+  padding: 55px 7%;
+  background: #ffffff;
+  color: #111111;
+  font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 50px;
+  padding: 30px;
+  background: #fff4f7;
+  border-radius: 15px;
+  border-left: 6px solid #ff8fb1;
+}
+
+.admin-header h1 {
+  font-size: 34px;
+  font-weight: 800;
+  margin: 0;
+  color: #111111;
+}
+
+.admin-header h1 span {
+  color: #ff8fb1;
+}
+
+.admin-header p {
+  color: #666666;
+  font-size: 15px;
+  margin-top: 12px;
+}
+
+/* SECTION TITLE */
+
+.admin-section-title {
+  font-size: 25px;
+  font-weight: 700;
+  color: #111111;
+  border-left: 5px solid #ff8fb1;
+  padding-left: 15px;
+  margin-bottom: 30px;
+}
+
+/* EVENT GRID */
+
+.admin-events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+/* EVENT CARD */
+
+.admin-event-card {
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+  transition: all 0.3s ease;
+}
+
+.admin-event-card:hover {
+  transform: translateY(-6px);
+  border-color: #ff8fb1;
+  box-shadow: 0 10px 30px rgba(255, 143, 177, 0.2);
+}
+
+.admin-event-card h3 {
+  font-size: 22px;
+  color: #111111;
+  margin-bottom: 22px;
+  font-weight: 700;
+}
+
+.admin-event-card p {
+  color: #666666;
+  font-size: 14px;
+  margin: 13px 0;
+  line-height: 1.5;
+}
+
+.admin-event-card p strong {
+  color: #111111;
+}
+
+/* STATUS */
+
+.admin-status {
+  display: inline-block;
+  background: #fff0f5;
+  color: #e75b88;
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-top: 12px;
+}
+
+/* ACTION BUTTONS */
+
+.admin-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.admin-approve-btn,
+.admin-reject-btn {
+  flex: 1;
+  padding: 13px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.admin-approve-btn {
+  background: #ff8fb1;
+  color: #111111;
+  border: 1px solid #ff8fb1;
+}
+
+.admin-approve-btn:hover {
+  background: #111111;
+  color: #ffffff;
+  border-color: #111111;
+}
+
+.admin-reject-btn {
+  background: #111111;
+  color: #ffffff;
+  border: 1px solid #111111;
+}
+
+.admin-reject-btn:hover {
+  background: #ff8fb1;
+  color: #111111;
+  border-color: #ff8fb1;
+}
+
+/* EMPTY MESSAGE */
+
+.admin-empty {
+  background: #fff5f8;
+  border: 1px dashed #ff8fb1;
+  border-radius: 15px;
+  padding: 55px 25px;
+  text-align: center;
+  color: #555555;
+}
+
+.admin-empty h3 {
+  color: #111111;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.admin-empty p {
+  font-size: 14px;
+}
+
+/* LOADING */
+
+.admin-loading {
+  text-align: center;
+  padding: 30px;
+  color: #e75b88;
+  font-weight: 600;
+}
+
+/* ERROR */
+
+.admin-error {
+  background: #fff0f0;
+  color: #d93030;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .admin-dashboard {
+    padding: 30px 5%;
+  }
+
+  .admin-header {
+    padding: 22px;
+  }
+
+  .admin-header h1 {
+    font-size: 27px;
+  }
+
+  .admin-section-title {
+    font-size: 21px;
+  }
+
+  .admin-actions {
+    flex-direction: column;
+  }
+}
