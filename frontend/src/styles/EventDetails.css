@@ -1190,3 +1190,171 @@
 .quantity-controls span {
   font-weight: 600;
 }
+
+.ticket-category-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.ticket-category {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 15px;
+  color: white;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ticket-category.active {
+  background: rgba(255,255,255,0.22);
+  border: 2px solid white;
+}
+
+.ticket-category span {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.ticket-category small {
+  font-size: 11px;
+}
+
+.seat-selection-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.seat-selection-heading h3 {
+  font-size: 14px;
+}
+
+.seat-selection-heading p {
+  font-size: 12px;
+}
+
+.seat-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 20px;
+  font-size: 12px;
+}
+
+.seat-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.seat-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.available-dot {
+  background: #fff;
+}
+
+.selected-dot {
+  background: #22c55e;
+}
+
+.unavailable-dot {
+  background: #777;
+}
+
+.screen-label {
+  width: 65%;
+  margin: 0 auto 25px;
+  padding: 9px;
+  text-align: center;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50% 50% 8px 8px;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.seat-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(35px, 1fr));
+  gap: 12px;
+  max-width: 450px;
+  margin: 0 auto 30px;
+}
+
+.seat-button {
+  min-height: 38px;
+  border: 1px solid white;
+  border-radius: 7px;
+  color: white;
+  background: transparent;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.seat-button:hover:not(:disabled) {
+  background: rgba(255,255,255,0.25);
+}
+
+.seat-button.selected {
+  background: #22c55e;
+  border-color: #22c55e;
+  color: #fff;
+}
+
+.seat-button.unavailable,
+.seat-button:disabled {
+  background: #777;
+  border-color: #777;
+  color: #ddd;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.seat-selection-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 18px 0;
+  border-top: 1px solid rgba(255,255,255,0.3);
+}
+
+.seat-selection-summary p {
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+.seat-selection-summary strong {
+  font-size: 14px;
+}
+
+.seat-error {
+  color: #ffd1d1;
+  margin: 15px 0;
+}
+
+@media (max-width: 600px) {
+  .ticket-category-list {
+    grid-template-columns: 1fr;
+  }
+
+  .seat-grid {
+    grid-template-columns: repeat(5, minmax(30px, 1fr));
+    gap: 8px;
+  }
+
+  .seat-button {
+    min-height: 34px;
+    font-size: 10px;
+  }
+}

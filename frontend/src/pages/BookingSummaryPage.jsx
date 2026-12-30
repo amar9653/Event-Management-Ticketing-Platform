@@ -1,4 +1,5 @@
 
+import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import {
@@ -15,42 +16,56 @@ import Footer from "../components/Footer";
 
 import "../styles/BookingSummaryPage.css";
 
+const API_URL = "http://localhost:5000/api";
+
+const loadRazorpay = () =>
+  new Promise((resolve, reject) => {
+    if (window.Razorpay) {
+      resolve(true);
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.onload = () => resolve(true);
+    script.onerror = () =>
+      reject(new Error("Unable to load Razorpay Checkout"));
+
+    document.body.appendChild(script);
+  });
+
 function BookingSummaryPage() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const event = location.state?.event || {
-    name: "Live Music Festival 2026",
+  const bookingData = location.state || {};
+
+  const event = bookingData.event || {
+    name: "Event",
     image: "/images/music-event.jpg",
-    date: "Dec 20, 2026",
-    time: "07:00 PM",
-    location: "Marine Drive, Kochi",
-    category: "Music",
-    type: "Festival",
+    date: "",
+    time: "",
+    location: "",
+    category: "",
+    type: "Event",
   };
 
-  const tickets = location.state?.tickets || [
-    {
-      id: "general",
-      name: "General Pass",
-      price: 499,
-      quantity: 1,
-    },
-  ];
+  // Safely read ticket information
+  const tickets = Array.isArray(bookingData.tickets)
+    ? bookingData.tickets
+    : [];
 
-  const ticketTotal = tickets.reduce(
-    (total, ticket) =>
-      total + ticket.price * ticket.quantity,
-    0
-  );
+  const ticketTotal = tickets.reduce((total, ticket) => {
+    const price = Number(ticket.price) || 0;
+    const quantity = Number(ticket.quantity) || 0;
 
-  const convenienceFee = 49;
+    return total + price * quantity;
+  }, 0);
 
-  const gst = Math.floor(
-    (ticketTotal + convenienceFee) * 0.18
-  );
-
-  const totalAmount = ticketTotal + convenienceFee + gst;
+  const [processing, setProcessing] = useState(false);
+  const [bookingId, setBookingId] = useState(null);
+  const [error, setError] = useState("");
+  const [paymentMessage, setPaymentMessage] = useState("");
 
   const eventDate = new Date(event.date);
 
@@ -64,20 +79,174 @@ function BookingSummaryPage() {
     ? ""
     : eventDate.getDate();
 
-  const handlePayment = () => {
-    navigate("/login");
+  const getToken = () =>
+    localStorage.getItem("eventoraToken") ||
+    sessionStorage.getItem("eventoraToken");
+
+  const apiRequest = async (url, options) => {
+    const response = await fetch(url, options);
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Request failed");
+    }
+
+    return data;
+  };
+
+  const handlePayment = async () => {
+    if (processing) return;
+
+    const token = getToken();
+
+    if (!token) {
+      navigate("/login", {
+        state: {
+          from: "/booking-summary",
+          bookingData,
+        },
+      });
+      return;
+    }
+
+    if (
+      !bookingData.eventId ||
+      !bookingData.ticketType ||
+      !Array.isArray(bookingData.seatIds) ||
+      bookingData.seatIds.length === 0
+    ) {
+      setError("Booking details missing. Please select seats again.");
+      return;
+    }
+
+    try {
+      setProcessing(true);
+      setError("");
+      setPaymentMessage("");
+
+      let currentBookingId = bookingId;
+
+      // Create booking
+      if (!currentBookingId) {
+        const bookingResult = await apiRequest(
+          `${API_URL}/bookings`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({
+              eventId: bookingData.eventId,
+              ticketType: bookingData.ticketType,
+              seatIds: bookingData.seatIds,
+            }),
+          }
+        );
+
+        currentBookingId = bookingResult.booking.id;
+        setBookingId(currentBookingId);
+      }
+
+      // Create Razorpay order
+      const orderResult = await apiRequest(
+        `${API_URL}/payments/create-order`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            bookingId: currentBookingId,
+          }),
+        }
+      );
+
+      await loadRazorpay();
+
+      const options = {
+        key: orderResult.keyId,
+        amount: orderResult.order.amount,
+        currency: orderResult.order.currency,
+        name: "Eventora",
+        description: `Tickets for ${event.name}`,
+        order_id: orderResult.order.id,
+
+       handler: async function (response) {
+  try {
+    setProcessing(true);
+    setError("");
+    setPaymentMessage("Verifying your payment...");
+
+    const verificationResult = await apiRequest(
+      `${API_URL}/payments/verify-payment`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          bookingId: currentBookingId,
+          razorpay_order_id: response.razorpay_order_id,
+          razorpay_payment_id: response.razorpay_payment_id,
+          razorpay_signature: response.razorpay_signature,
+        }),
+      }
+    );
+
+    setPaymentMessage(
+      verificationResult.message ||
+      "Payment verified and booking confirmed successfully!"
+    );
+
+  } catch (err) {
+    setError(
+      `${err.message}. If money was deducted, please contact support with your payment ID.`
+    );
+  } finally {
+    setProcessing(false);
+  }
+},
+
+        modal: {
+          ondismiss: function () {
+            setPaymentMessage(
+              "Payment window closed. Your booking is still pending."
+            );
+          },
+        },
+
+        theme: {
+          color: "#6c4cff",
+        },
+      };
+
+      const checkout = new window.Razorpay(options);
+
+      checkout.on("payment.failed", function (response) {
+        setError(
+          response.error?.description || "Payment failed. Please try again."
+        );
+      });
+
+      checkout.open();
+
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setProcessing(false);
+    }
   };
 
   return (
     <div className="booking-summary-page">
 
-      {/* Booking Banner */}
       <section className="booking-banner">
-
         <Navbar />
 
         <div className="booking-banner-content">
-
           <button
             className="back-events-btn"
             type="button"
@@ -88,22 +257,17 @@ function BookingSummaryPage() {
           </button>
 
           <h2>Booking Summary</h2>
-
         </div>
       </section>
 
-      {/* Main Booking Content */}
       <main className="booking-container">
 
-        {/* Event Information */}
         <section className="booking-event-card">
-
           <div className="booking-event-image">
             <img src={event.image} alt={event.name} />
           </div>
 
           <div className="booking-event-info">
-
             <h3>{event.name}</h3>
 
             <p>
@@ -120,84 +284,70 @@ function BookingSummaryPage() {
               <span>{event.category}</span>
               <span>{event.type}</span>
             </div>
-
           </div>
 
           <div className="booking-date">
             <span>{month}</span>
             <strong>{day}</strong>
           </div>
-
         </section>
 
-        {/* Price and Payment Layout */}
         <section className="booking-details-grid">
 
-          {/* Left Column */}
           <div className="booking-left-column">
 
-            {/* Price Breakdown */}
             <div className="price-breakdown-card">
-
               <h3>
                 <Ticket size={20} />
                 Price Breakdown
               </h3>
 
-              {tickets.map((ticket) => (
-                <div className="price-row" key={ticket.id}>
-                  <span>
-                    {ticket.name} × {ticket.quantity}
-                  </span>
+              {tickets.length > 0 ? (
+                tickets.map((ticket, index) => {
+                  const price = Number(ticket.price) || 0;
+                  const quantity = Number(ticket.quantity) || 0;
 
-                  <strong>
-                    ₹{(
-                      ticket.price * ticket.quantity
-                    ).toLocaleString("en-IN")}
-                  </strong>
-                </div>
-              ))}
+                  return (
+                    <div
+                      className="price-row"
+                      key={ticket.id || index}
+                    >
+                      <span>
+                        {ticket.name || "Ticket"} × {quantity}
+                      </span>
 
-              <div className="price-row">
-                <span>Convenience Fee</span>
-                <strong>₹{convenienceFee}</strong>
-              </div>
-
-              <div className="price-row">
-                <span>Taxes (18% GST)</span>
-                <strong>₹{gst}</strong>
-              </div>
+                      <strong>
+                        ₹{(price * quantity).toLocaleString("en-IN")}
+                      </strong>
+                    </div>
+                  );
+                })
+              ) : (
+                <p>No ticket details found. Please select seats again.</p>
+              )}
 
               <div className="price-total-row">
                 <strong>Total Amount</strong>
-
                 <strong>
-                  ₹{totalAmount.toLocaleString("en-IN")}
+                  ₹{ticketTotal.toLocaleString("en-IN")}
                 </strong>
               </div>
-
             </div>
 
-            {/* Security Card */}
             <div className="booking-security-card">
-
               <ShieldCheck size={27} />
 
               <div>
                 <h4>Your Booking is secure</h4>
-
                 <p>
                   Your information is safe and protected.
                 </p>
               </div>
-
             </div>
 
           </div>
 
-          {/* Right Column - Total Amount */}
           <div className="booking-payment-card">
-
             <div className="payment-logo">
               <Ticket size={30} />
             </div>
@@ -205,30 +355,36 @@ function BookingSummaryPage() {
             <h3>Total Amount</h3>
 
             <h1>
-              ₹{totalAmount.toLocaleString("en-IN")}
+              ₹{ticketTotal.toLocaleString("en-IN")}
             </h1>
 
             <button
               type="button"
               onClick={handlePayment}
+              disabled={processing || ticketTotal <= 0}
             >
-              Proceed to Payment
+              {processing ? "Please wait..." : "Proceed to Payment"}
               <ArrowRight size={18} />
             </button>
+
+            {error && (
+              <p className="seat-error">{error}</p>
+            )}
+
+            {paymentMessage && (
+              <p>{paymentMessage}</p>
+            )}
 
             <p className="secure-payment-text">
               <ShieldCheck size={14} />
               Secure Payment
             </p>
-
           </div>
 
         </section>
-
       </main>
 
       <Footer />
-
     </div>
   );
 }

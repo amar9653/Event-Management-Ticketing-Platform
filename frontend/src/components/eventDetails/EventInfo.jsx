@@ -1,7 +1,21 @@
 
 import { CalendarDays, MapPin, Clock } from "lucide-react";
 
-function EventInfo() {
+function EventInfo({ event }) {
+  const formattedDate = event?.date
+    ? new Date(event.date).toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+      })
+    : "Date not available";
+
+  const formattedTime = event?.time || "Time not available";
+
+  const location = [event?.venue, event?.city]
+    .filter(Boolean)
+    .join(", ") || "Location not available";
+
   return (
     <section className="event-info">
 
@@ -11,7 +25,7 @@ function EventInfo() {
         </span>
         <div className="info-text">
           <h4>Event Date</h4>
-          <p>20 December 2026</p>
+          <p>{formattedDate}</p>
         </div>
       </div>
 
@@ -21,7 +35,7 @@ function EventInfo() {
         </span>
         <div className="info-text">
           <h4>Location</h4>
-          <p>Marine Drive, Kochi</p>
+          <p>{location}</p>
         </div>
       </div>
 
@@ -31,7 +45,7 @@ function EventInfo() {
         </span>
         <div className="info-text">
           <h4>Time</h4>
-          <p>07:00 PM – 11:00 PM</p>
+          <p>{formattedTime}</p>
         </div>
       </div>
 

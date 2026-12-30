@@ -17,24 +17,63 @@ import "../styles/Register.css";
 
 function Register() {
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
 
-  // Handle Registration
-  const handleRegister = (e) => {
+  const handleRegister = async (e) => {
     e.preventDefault();
 
-    alert("Registration successful! Please login.");
+    const formData = new FormData(e.currentTarget);
 
-    navigate("/login");
+    const name = formData.get("register-full-name").trim();
+    const email = formData.get("register-email").trim();
+    const password = formData.get("register-new-password");
+
+    if (!email) {
+      alert("Please enter your email address.");
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      const response = await fetch(
+        "http://localhost:5000/api/auth/register",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            password
+          })
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Registration failed");
+      }
+
+      alert("Registration successful! Please login.");
+      navigate("/login");
+
+    } catch (error) {
+      console.error("Registration Error:", error);
+      alert(error.message || "Unable to register. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <div className="auth-page">
-
       <div className="auth-card register-card">
 
-        {/* Left Concert Image */}
         <div className="auth-image">
           <img
             src="/images/auth-side.webp"
@@ -42,10 +81,8 @@ function Register() {
           />
         </div>
 
-        {/* Registration Form */}
         <div className="auth-form-section">
 
-          {/* Logo */}
           <div className="auth-logo">
             <span>◈</span> Eventora.
           </div>
@@ -56,15 +93,10 @@ function Register() {
             Join Eventora and discover amazing events.
           </p>
 
-          <form
-            onSubmit={handleRegister}
-            autoComplete="off"
-          >
+          <form onSubmit={handleRegister} autoComplete="off">
 
-            {/* Full Name */}
             <div className="auth-input">
               <User size={16} />
-
               <input
                 type="text"
                 name="register-full-name"
@@ -74,10 +106,8 @@ function Register() {
               />
             </div>
 
-            {/* Mobile Number */}
             <div className="auth-input">
               <Phone size={16} />
-
               <input
                 type="tel"
                 name="register-mobile"
@@ -90,22 +120,19 @@ function Register() {
               />
             </div>
 
-            {/* Email Address */}
             <div className="auth-input">
               <Mail size={16} />
-
               <input
                 type="email"
                 name="register-email"
-                placeholder="Email Address (Optional)"
+                placeholder="Email Address"
+                required
                 autoComplete="off"
               />
             </div>
 
-            {/* Create Password */}
             <div className="auth-input">
               <Lock size={16} />
-
               <input
                 type={showPassword ? "text" : "password"}
                 name="register-new-password"
@@ -118,9 +145,7 @@ function Register() {
               <button
                 type="button"
                 className="password-toggle"
-                onClick={() =>
-                  setShowPassword(!showPassword)
-                }
+                onClick={() => setShowPassword(!showPassword)}
               >
                 {showPassword ? (
                   <EyeOff size={16} />
@@ -130,17 +155,17 @@ function Register() {
               </button>
             </div>
 
-            {/* Sign Up Button */}
             <button
               type="submit"
               className="auth-submit"
+              disabled={loading}
             >
-              Sign Up <ArrowRight size={17} />
+              {loading ? "Creating Account..." : "Sign Up"}
+              {!loading && <ArrowRight size={17} />}
             </button>
 
           </form>
 
-          {/* Social Login */}
           <div className="auth-divider">
             <span>Or continue with</span>
           </div>
@@ -150,7 +175,6 @@ function Register() {
             <button type="button"></button>
           </div>
 
-          {/* Login Link */}
           <p className="auth-bottom">
             Already have an account?{" "}
             <Link to="/login">Login</Link>

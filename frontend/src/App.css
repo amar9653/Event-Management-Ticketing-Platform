@@ -25,6 +25,15 @@ main {
   min-height: 100vh;
 }
 
+/* Admin Dashboard Main Layout */
+
+.admin-dashboard > .admin-main {
+  width: auto;
+  min-height: 100vh;
+  flex: 1 1 0%;
+  box-sizing: border-box;
+}
+
 /* Images */
 
 img {

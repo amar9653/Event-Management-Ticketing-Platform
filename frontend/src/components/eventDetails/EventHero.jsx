@@ -1,34 +1,27 @@
 
 import { Link } from "react-router-dom";
 
-function EventHero() {
+function EventHero({ event }) {
   return (
     <section className="event-hero">
       <div className="event-hero-content">
         <Link to="/events" className="back-events">
-          <span>←</span>
-          Back to Events
+          <span>←</span> Back to Events
         </Link>
 
-        <h1>
-          Live Music
-          <br />
-          Festival 2026
-        </h1>
+        <h1>{event?.title || "Event Details"}</h1>
 
         <div className="event-tags">
-          <span>Music</span>
-          <span>Festival</span>
+          <span>{event?.category || "Event"}</span>
+          <span>{event?.city || event?.venue || "Location"}</span>
         </div>
       </div>
 
-      <div className="singer-clip-area">
-        <img
-          src="/images/event-singer.webp"
-          alt="Singer performing at a live music festival"
-          className="event-singer"
-        />
-      </div>
+      <img
+        src="/images/event-singer.webp"
+        alt="Event"
+        className="event-singer"
+      />
     </section>
   );
 }

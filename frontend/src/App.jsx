@@ -12,6 +12,7 @@ import Register from "./pages/Register";
 import ForgotPassword from "./pages/ForgotPassword";
 import VerifyOTP from "./pages/VerifyOTP";
 import ResetPassword from "./pages/ResetPassword";
+import AdminDashboard from "./pages/AdminDashboard";
 
 function ScrollToSection() {
   const location = useLocation();
@@ -45,11 +46,16 @@ function App() {
     location.pathname === "/register" ||
     location.pathname === "/forgot-password";
 
+  const isAdminPage =
+    location.pathname === "/admin-dashboard";
+
   return (
     <>
       <ScrollToSection />
 
-      {!isBookingSummary && !isAuthPage && <Navbar />}
+      {!isBookingSummary && !isAuthPage && !isAdminPage && (
+        <Navbar />
+      )}
 
       <Routes>
         <Route path="/" element={<Home />} />
@@ -61,12 +67,17 @@ function App() {
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/verify-otp" element={<VerifyOTP />} />
         <Route path="/reset-password" element={<ResetPassword />} />
+
         <Route
           path="/booking-summary"
           element={<BookingSummaryPage />}
         />
-      </Routes>
 
+        <Route
+          path="/admin-dashboard"
+          element={<AdminDashboard />}
+        />
+      </Routes>
     </>
   );
 }

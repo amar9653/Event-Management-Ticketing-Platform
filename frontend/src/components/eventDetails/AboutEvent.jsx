@@ -1,5 +1,5 @@
 
-function AboutEvent() {
+function AboutEvent({ event }) {
   return (
     <section className="about-event">
       <div className="about-heading">
@@ -8,16 +8,7 @@ function AboutEvent() {
       </div>
 
       <p>
-        Get ready for an unforgettable night of music, energy and
-        celebration at the Live Music Festival 2026! Featuring top
-        artists, stunning visuals and an electric atmosphere, this
-        festival brings together music lovers for an incredible
-        experience.
-      </p>
-
-      <p>
-        Don't miss your chance to be part of the biggest music event
-        in Pune!
+        {event?.description || "No event description available."}
       </p>
     </section>
   );
