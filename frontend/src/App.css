@@ -1,0 +1,48 @@
+
+/* =================================
+   EVENTORA APP STYLES
+================================= */
+
+#root {
+  width: 100%;
+ /* min-height: 100vh;*/
+}
+
+/* Theme Colors */
+
+:root {
+  --primary: #f4511e;
+  --secondary: #e65368;
+  --pink: #ffe5e1;
+  --dark: #222222;
+  --white: #ffffff;
+}
+
+/* Main Application */
+
+main {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Admin Dashboard Main Layout */
+
+.admin-dashboard > .admin-main {
+  width: auto;
+  min-height: 100vh;
+  flex: 1 1 0%;
+  box-sizing: border-box;
+}
+
+/* Images */
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Section Layout */
+
+section {
+  width: 100%;
+}
