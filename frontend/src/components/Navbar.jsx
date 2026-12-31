@@ -65,6 +65,12 @@ function Navbar() {
         <NavLink to="/events">Event</NavLink>
         <Link to="/#about">About</Link>
         <Link to="/#contact">Contact</Link>
+
+        {user && (
+          <NavLink to="/my-tickets">
+            My Tickets
+          </NavLink>
+        )}
       </div>
 
       <div className="nav-actions">
