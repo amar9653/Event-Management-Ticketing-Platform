@@ -39,7 +39,7 @@ const startServer = async () => {
     try {
         await connectDB();
 
-        const server = app.listen(Number(PORT), "127.0.0.1", () => {
+        const server = app.listen(Number(PORT), "0.0.0.0", () => {
             console.log("Server listening at:", server.address());
         });
 
